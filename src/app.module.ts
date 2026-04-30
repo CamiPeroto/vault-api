@@ -19,7 +19,5 @@ import environmentConfig from "./config/environment/environment.config";
     CategoryModule,
     ApiDatabaseModule,
   ],
-  controllers: [],
-  providers: [],
 })
 export class AppModule {}
