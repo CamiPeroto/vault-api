@@ -29,7 +29,7 @@ export class CategoryController {
     const {category} = await this.categoryService.findCategoryByID(+categoryId);
 
     if (!category) { throw new CategoryNotFoundException()}
-    
+
     return {category: category}
   }
 
@@ -50,7 +50,7 @@ async updateCategory(@Param("categoryId") categoryId: string, @Body() updateCate
 
   return { updatedCategory }
 }
-
+ 
 @Delete(":categoryId")
 @HttpCode(HttpStatus.NO_CONTENT)
 async delete(@Param("categoryId") categoryId: string) {
