@@ -28,10 +28,10 @@ export class Vault extends VaultRelations {
   @Column()
   passwordEncrypted: string;
 
-  @Column()
+ @Column({ nullable: true })
   description?: string;
 
-  @Column()
+  @Column({nullable: true})
   categoryId?: number;
 
   @Column({ type: "integer" })
