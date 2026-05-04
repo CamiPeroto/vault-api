@@ -53,7 +53,7 @@ async updateCategory(@Param("categoryId") categoryId: string, @Body() updateCate
  
 @Delete(":categoryId")
 @HttpCode(HttpStatus.NO_CONTENT)
-async delete(@Param("categoryId") categoryId: string) {
+async deleteCategory(@Param("categoryId") categoryId: string) {
   await this.categoryService.deleteCategory(+categoryId)
 }
 }

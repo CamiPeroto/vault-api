@@ -9,7 +9,7 @@ import { CategoryNotFoundException } from './exceptions/category-not-found.excep
 @Injectable()
 export class CategoryService {
 constructor (
-  @InjectRepository (Category)
+@InjectRepository (Category)
   private readonly categoryRepository: Repository<Category>
   ){}
 
@@ -51,7 +51,7 @@ constructor (
     })
     if (!category) throw new  CategoryNotFoundException()
 
-      const deletedCategory  = await this.categoryRepository.remove(category)
+      const deletedCategory = await this.categoryRepository.remove(category)
 
       return {deletedCategory}
   }
