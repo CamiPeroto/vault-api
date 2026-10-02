@@ -1,0 +1,37 @@
+meta {
+  name: Create user
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/user
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+script:pre-request {
+  bru.setVar("uniqueSuffix", Date.now());
+}
+
+body:json {
+  {
+    "email": "bruno.user.{{uniqueSuffix}}@example.com",
+    "passwordEncrypted": "abc123"
+  }
+}
+
+script:post-response {
+  if (res.body?.createdUser?.id) {
+    bru.setVar("userId", res.body.createdUser.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.createdUser.id: isNumber
+}

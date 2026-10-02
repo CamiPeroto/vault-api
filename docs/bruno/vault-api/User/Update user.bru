@@ -1,0 +1,26 @@
+meta {
+  name: Update user
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{baseUrl}}/user/{{userId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "passwordEncrypted": "xyz789"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.updatedUser.id: isNumber
+}
